@@ -471,8 +471,16 @@
       return LANGUAGES.find(l => l.code === selectedCode) || LANGUAGES[0];
     }
 
+    // 初期表示時のパスを基準にし、末尾のスラッシュや index.html を取り除く
+    // 例: / → /ja, /rab → /rab/ja, /rab/ → /rab/ja, /rab/index.html → /rab/ja
+    const INITIAL_BASE_PATH = window.location.pathname
+      .replace(/\/index\.html?$/i, '')
+      .replace(/\/+$/, '');
+
     function getTargetUrl(code) {
-      return `/${code}`;
+      const search = window.location.search || '';
+      const hash = window.location.hash || '';
+      return `${INITIAL_BASE_PATH}/${code}${search}${hash}`;
     }
 
     function updateChrome() {
